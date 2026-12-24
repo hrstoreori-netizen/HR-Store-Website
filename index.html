@@ -1,130 +1,98 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="HR STORE menyediakan layanan hosting, VPS, SA:MP, Discord, mapping, dan layanan digital.">
-<title>HR STORE — Digital Services & Hosting</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{--ink:#101828;--muted:#667085;--blue:#1769aa;--blue2:#0e4f86;--pale:#edf5fb;--line:#e6eaf0;--white:#fff;--bg:#f8fafc}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"DM Sans",Arial,sans-serif;color:var(--ink);background:var(--white)}
-a{text-decoration:none;color:inherit}.wrap{width:min(1140px,calc(100% - 40px));margin:auto}
-header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;background:#fff;position:sticky;top:0;z-index:20}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;letter-spacing:-.8px}
-.logo{width:38px;height:38px;border-radius:11px;background:var(--ink);display:grid;place-items:center;color:white;font-weight:800;font-size:17px}.logo span{color:#52a9ed}
-.links{display:flex;align-items:center;gap:27px;color:#475467;font-size:14px;font-weight:600}.links a:hover{color:var(--blue)}
-.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:9px;background:var(--blue);color:#fff;font-weight:700;font-size:14px;border:1px solid var(--blue);cursor:pointer;transition:.2s}.btn:hover{background:var(--blue2);transform:translateY(-1px)}
-.btn.outline{background:white;color:var(--ink);border-color:#d0d5dd}.btn.small{padding:9px 14px}
-.menu{display:none;background:none;border:0;font-size:24px}
-.hero{background:linear-gradient(115deg,#f2f7fb 0%,#fff 60%);padding:86px 0 78px;overflow:hidden}
-.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:50px}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;background:#e5f2fc;color:var(--blue2);padding:7px 11px;border-radius:30px;font-size:12px;font-weight:800;letter-spacing:.3px}
-.dot{width:7px;height:7px;background:#2c9b63;border-radius:50%}
-h1{font-size:clamp(38px,5vw,59px);line-height:1.08;letter-spacing:-2.7px;margin:20px 0 18px;max-width:650px}
-h1 em{font-style:normal;color:var(--blue)}
-.lead{font-size:17px;line-height:1.75;color:var(--muted);max-width:580px;margin:0 0 28px}
-.actions{display:flex;gap:12px;flex-wrap:wrap}.trust{display:flex;gap:22px;margin-top:34px;color:var(--muted);font-size:12px;flex-wrap:wrap}.trust b{color:var(--ink)}
-.server-card{background:#fff;border:1px solid #e4eaf0;border-radius:20px;padding:24px;box-shadow:0 24px 70px rgba(16,40,70,.10);position:relative}
-.card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}.status{font-size:11px;color:#17804c;background:#e9f8ef;padding:6px 9px;border-radius:20px;font-weight:700}
-.server-title{font-size:13px;color:var(--muted);font-weight:700}.server-name{font-size:21px;font-weight:800;margin-top:5px}
-.metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px}.metric{background:#f7f9fb;border:1px solid #edf0f3;border-radius:12px;padding:15px}.metric small{display:block;color:var(--muted);font-size:11px;margin-bottom:7px}.metric b{font-size:20px}.bar{height:6px;background:#e3eaf0;border-radius:10px;margin-top:12px;overflow:hidden}.bar i{display:block;height:100%;background:var(--blue);border-radius:10px;width:68%}
-.card-foot{border-top:1px solid var(--line);margin-top:18px;padding-top:16px;display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
-section{padding:76px 0}.section-head{text-align:center;max-width:650px;margin:0 auto 38px}.kicker{font-size:12px;font-weight:800;color:var(--blue);letter-spacing:1.2px;text-transform:uppercase}
-h2{font-size:clamp(27px,3.5vw,38px);letter-spacing:-1.3px;margin:10px 0 12px}.section-head p{color:var(--muted);line-height:1.7;margin:0}
-.services{background:#fff}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.service{border:1px solid var(--line);border-radius:15px;padding:24px;transition:.2s;background:white}.service:hover{border-color:#a9cde8;box-shadow:0 12px 35px rgba(20,70,110,.08);transform:translateY(-3px)}
-.icon{width:43px;height:43px;border-radius:12px;background:var(--pale);display:grid;place-items:center;font-size:20px;margin-bottom:17px}
-.service h3{font-size:17px;margin:0 0 9px}.service p{font-size:13px;line-height:1.65;color:var(--muted);margin:0 0 17px}.text-link{font-size:13px;font-weight:800;color:var(--blue)}
-.pricing{background:var(--bg)}.tabs{display:flex;justify-content:center;gap:8px;margin-bottom:25px;flex-wrap:wrap}.tab{border:1px solid var(--line);background:#fff;padding:9px 15px;border-radius:30px;font:600 13px inherit;color:#475467;cursor:pointer}.tab.active{background:var(--ink);color:#fff;border-color:var(--ink)}
-.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.price{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;position:relative}.price.featured{border:2px solid var(--blue);box-shadow:0 15px 35px rgba(23,105,170,.10)}.badge{position:absolute;right:16px;top:16px;background:#e8f3fc;color:var(--blue);font-size:10px;font-weight:800;padding:6px 8px;border-radius:20px}
-.price h3{margin:0 0 6px;font-size:17px}.price .desc{color:var(--muted);font-size:12px}.amount{font-size:29px;font-weight:800;margin:20px 0 3px;letter-spacing:-1px}.amount small{font-size:12px;color:var(--muted);font-weight:500;letter-spacing:0}.spec{border-top:1px solid var(--line);margin:18px 0;padding-top:15px;display:grid;gap:10px;font-size:13px;color:#475467}.spec span:before{content:"✓";color:#168653;font-weight:800;margin-right:8px}
-.price .btn{width:100%}
-.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}.why-panel{background:var(--ink);border-radius:20px;padding:32px;color:white}.why-panel h3{font-size:24px;margin:0 0 12px}.why-panel p{color:#c3cfdd;line-height:1.7;font-size:14px}.why-list{display:grid;grid-template-columns:1fr 1fr;gap:20px}.why-item b{display:block;margin:8px 0;font-size:15px}.why-item p{color:var(--muted);font-size:13px;line-height:1.6;margin:0}.check{color:#62b5f2;font-size:20px}
-.cta{padding:0 0 76px}.cta-box{background:linear-gradient(110deg,#123c60,#1769aa);color:white;padding:38px 42px;border-radius:18px;display:flex;align-items:center;justify-content:space-between;gap:20px}.cta-box h2{margin:0 0 8px;font-size:28px}.cta-box p{margin:0;color:#d7e8f6;font-size:14px}.cta-box .btn{background:white;color:#123c60;border-color:white;white-space:nowrap}
-footer{background:#101828;color:#fff;padding:44px 0 24px}.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:35px}.footer-brand p{color:#aab6c5;line-height:1.7;font-size:13px;max-width:350px}.footer-col b{display:block;margin-bottom:14px;font-size:13px}.footer-col a{display:block;color:#aab6c5;font-size:13px;margin:10px 0}.footer-col a:hover{color:#fff}.copyright{border-top:1px solid #293445;margin-top:30px;padding-top:18px;color:#8995a5;font-size:11px}
-.notice{font-size:12px;color:var(--muted);text-align:center;margin-top:20px}
-@media(max-width:850px){.links{display:none;position:absolute;top:75px;left:0;right:0;background:white;padding:20px;flex-direction:column;border-bottom:1px solid var(--line)}.links.open{display:flex}.menu{display:block}.nav>.btn{display:none}.hero-grid,.why-grid{grid-template-columns:1fr}.server-card{max-width:520px}.grid,.price-grid{grid-template-columns:repeat(2,1fr)}.footer-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.wrap{width:min(100% - 30px,1140px)}.hero{padding:60px 0}.grid,.price-grid,.why-list,.footer-grid{grid-template-columns:1fr}section{padding:58px 0}.cta-box{padding:28px;align-items:flex-start;flex-direction:column}.metrics{gap:8px}.metric{padding:12px}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="HR STORE menyediakan layanan digital, hosting, dan kebutuhan SA:MP.">
+  <title>HR STORE — Digital Services</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#080d18;--panel:#101a2b;--panel2:#0d1524;--text:#f4f7ff;--muted:#aab6ca;--blue:#1677ff;--cyan:#20c7ff;--line:rgba(160,190,230,.14)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",Arial,sans-serif;line-height:1.6}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+    header{position:sticky;top:0;z-index:10;background:rgba(8,13,24,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.08em}.brand img{width:52px;height:52px;object-fit:contain}.brand span{font-size:18px}
+    .links{display:flex;gap:26px;color:var(--muted);font-size:14px}.links a:hover{color:white}.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:10px;padding:11px 18px;font-weight:700;font-size:14px;transition:.2s}
+    .nav-cta,.primary{background:linear-gradient(110deg,var(--blue),#0754cb);color:white;box-shadow:0 8px 24px rgba(22,119,255,.22)}.nav-cta:hover,.btn:hover{transform:translateY(-2px)}
+    .hero{padding:90px 0 78px;position:relative;overflow:hidden}.hero:before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:rgba(0,102,255,.13);filter:blur(100px);right:-160px;top:-150px;pointer-events:none}
+    .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:50px;position:relative}.eyebrow{color:#66baff;text-transform:uppercase;letter-spacing:.18em;font-size:12px;font-weight:800}
+    h1{font-size:clamp(42px,6vw,68px);line-height:1.08;letter-spacing:-.045em;margin:18px 0}.hero h1 span{color:#54a9ff}.lead{color:var(--muted);font-size:17px;max-width:590px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.secondary{border:1px solid var(--line);background:rgba(255,255,255,.04)}.hero-logo{display:flex;justify-content:center;align-items:center}.hero-logo img{width:min(100%,390px);filter:drop-shadow(0 20px 45px rgba(0,93,255,.22))}
+    .trust{display:flex;gap:26px;flex-wrap:wrap;margin-top:38px;color:var(--muted);font-size:13px}.trust b{color:white}
+    section{padding:76px 0}.section-head{text-align:center;max-width:680px;margin:0 auto 38px}.section-head h2{font-size:clamp(28px,4vw,40px);margin:8px 0}.section-head p{color:var(--muted);margin:0}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:linear-gradient(150deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:16px;padding:25px;min-height:210px}.icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(22,119,255,.14);color:#71bdff;font-size:20px;margin-bottom:18px}.card h3{margin:0 0 8px;font-size:18px}.card p{margin:0;color:var(--muted);font-size:14px}
+    .hosting{background:linear-gradient(180deg,transparent,rgba(14,35,67,.32),transparent)}.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.plan{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:24px}.plan small{color:#70baff;font-weight:800;letter-spacing:.1em}.plan h3{font-size:23px;margin:8px 0}.plan p{color:var(--muted);font-size:14px;min-height:46px}.plan .btn{width:100%;margin-top:12px}
+    .about{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}.about-box{padding:30px;border:1px solid var(--line);border-radius:18px;background:var(--panel)}.about h2{font-size:36px;line-height:1.15;margin:10px 0}.about p{color:var(--muted)}
+    .contact{border:1px solid rgba(65,151,255,.25);background:linear-gradient(120deg,rgba(13,65,140,.35),rgba(16,26,43,.8));border-radius:20px;padding:36px;display:flex;justify-content:space-between;align-items:center;gap:24px}.contact h2{font-size:30px;margin:0 0 8px}.contact p{color:var(--muted);margin:0}
+    footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px}.foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+    @media(max-width:800px){.links{display:none}.hero{padding:60px 0}.hero-grid,.about{grid-template-columns:1fr}.hero-logo{order:-1}.hero-logo img{width:230px}.cards,.plans{grid-template-columns:1fr 1fr}.contact{align-items:flex-start;flex-direction:column}}
+    @media(max-width:540px){.wrap{width:min(100% - 30px,1120px)}nav{height:66px}.brand img{width:44px;height:44px}.nav-cta{padding:9px 12px;font-size:12px}.hero-grid{gap:24px}.hero-logo img{width:190px}.lead{font-size:15px}.cards,.plans{grid-template-columns:1fr}section{padding:58px 0}.contact{padding:25px}.trust{gap:14px}}
+  </style>
 </head>
 <body>
 <header>
- <div class="wrap nav">
-  <a class="brand" href="#"><div class="logo">H<span>R</span></div> HR STORE</a>
-  <nav class="links" id="navLinks"><a href="#layanan">Layanan</a><a href="#paket">Paket VPS</a><a href="#tentang">Tentang Kami</a><a href="#kontak">Kontak</a></nav>
-  <a class="btn small" href="https://discord.gg/t9X7Uh5Cq" target="_blank" rel="noopener">Hubungi Kami</a>
-  <button class="menu" aria-label="Buka menu" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
- </div>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="#home"><img src="assets/hr-store-logo.png" alt="Logo HR STORE"><span>HR STORE</span></a>
+      <div class="links"><a href="#layanan">Layanan</a><a href="#hosting">Hosting</a><a href="#tentang">Tentang</a><a href="#kontak">Kontak</a></div>
+      <a class="nav-cta" href="https://wa.me/6282241521585" target="_blank" rel="noopener">Hubungi Kami</a>
+    </nav>
+  </div>
 </header>
 <main>
-<section class="hero">
- <div class="wrap hero-grid">
-  <div>
-   <div class="eyebrow"><span class="dot"></span> DIGITAL SERVICES & HOSTING</div>
-   <h1>Bangun layanan digitalmu bersama <em>HR STORE.</em></h1>
-   <p class="lead">Solusi hosting dan layanan digital untuk komunitas, pengembang server, serta kebutuhan bisnis online. Praktis, didukung layanan yang responsif, dan terus berkembang.</p>
-   <div class="actions"><a class="btn" href="#layanan">Jelajahi Layanan</a><a class="btn outline" href="https://discord.gg/t9X7Uh5Cq" target="_blank" rel="noopener">Konsultasi Gratis</a></div>
-   <div class="trust"><span>✓ <b>Layanan digital</b> terpadu</span><span>✓ <b>Dukungan</b> pelanggan</span><span>✓ <b>Fleksibel</b> sesuai kebutuhan</span></div>
-  </div>
-  <div class="server-card">
-   <div class="card-top"><div><div class="server-title">HR STORE • SERVICE OVERVIEW</div><div class="server-name">Your Digital Partner</div></div><span class="status">● Siap membantu</span></div>
-   <div class="metrics">
-    <div class="metric"><small>Hosting & VPS</small><b>Server</b><div class="bar"><i style="width:82%"></i></div></div>
-    <div class="metric"><small>Game Community</small><b>SA:MP</b><div class="bar"><i style="width:72%"></i></div></div>
-    <div class="metric"><small>Discord Services</small><b>Community</b><div class="bar"><i style="width:88%"></i></div></div>
-    <div class="metric"><small>Creative Services</small><b>Design</b><div class="bar"><i style="width:76%"></i></div></div>
-   </div>
-   <div class="card-foot"><span>Solusi sesuai kebutuhan</span><span>HR STORE</span></div>
-  </div>
- </div>
-</section>
+  <section class="hero" id="home">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Your Digital Service Partner</div>
+        <h1>Kebutuhan digital,<br><span>lebih mudah</span> bersama HR.</h1>
+        <p class="lead">HR STORE hadir untuk membantu kebutuhan digital dan komunitas game kamu. Mulai dari layanan SA:MP, pengelolaan server, hingga solusi hosting.</p>
+        <div class="actions"><a class="btn primary" href="#layanan">Lihat Layanan</a><a class="btn secondary" href="https://discord.gg/t9X7Uh5Cq" target="_blank" rel="noopener">Gabung Discord</a></div>
+        <div class="trust"><span>✓ <b>Layanan digital</b></span><span>✓ <b>Dukungan admin</b></span><span>✓ <b>Untuk komunitas</b></span></div>
+      </div>
+      <div class="hero-logo"><img src="assets/hr-store-logo.png" alt="HR STORE"></div>
+    </div>
+  </section>
 
-<section class="services" id="layanan">
- <div class="wrap">
-  <div class="section-head"><div class="kicker">Layanan Kami</div><h2>Semua kebutuhan digital dalam satu tempat</h2><p>Mulai dari kebutuhan server hingga pengembangan komunitas. Pilih layanan yang sesuai dengan proyekmu.</p></div>
-  <div class="grid">
-   <article class="service"><div class="icon">☁️</div><h3>VPS & Hosting</h3><p>Infrastruktur untuk website, aplikasi, database, dan berbagai kebutuhan server.</p><a class="text-link" href="#paket">Lihat paket →</a></article>
-   <article class="service"><div class="icon">🎮</div><h3>SA:MP & Game Server</h3><p>Kebutuhan hosting dan pengelolaan server game untuk komunitas multiplayer.</p><a class="text-link" href="#kontak">Tanyakan layanan →</a></article>
-   <article class="service"><div class="icon">🤖</div><h3>Discord Bot Hosting</h3><p>Dukungan untuk menjalankan bot Discord dan layanan komunitas.</p><a class="text-link" href="#kontak">Tanyakan layanan →</a></article>
-   <article class="service"><div class="icon">🗺️</div><h3>Mapping</h3><p>Pembuatan dan pengembangan map untuk kebutuhan server SA:MP.</p><a class="text-link" href="#kontak">Tanyakan layanan →</a></article>
-   <article class="service"><div class="icon">✏️</div><h3>TextDraw</h3><p>Desain antarmuka TextDraw untuk memperkuat tampilan server game.</p><a class="text-link" href="#kontak">Tanyakan layanan →</a></article>
-   <article class="service"><div class="icon">🛠️</div><h3>Discord Development</h3><p>Pembuatan, penataan, dan pengembangan server Discord sesuai kebutuhan.</p><a class="text-link" href="#kontak">Tanyakan layanan →</a></article>
-  </div>
- </div>
-</section>
+  <section id="layanan">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">Apa yang kami kerjakan</div><h2>Layanan HR STORE</h2><p>Pilih layanan yang kamu butuhkan. Untuk detail harga dan ketersediaan, silakan hubungi admin.</p></div>
+      <div class="cards">
+        <article class="card"><div class="icon">▣</div><h3>Hosting Services</h3><p>Layanan hosting untuk mendukung kebutuhan server dan proyek digital kamu.</p></article>
+        <article class="card"><div class="icon">⚙</div><h3>SA:MP On Server</h3><p>Bantuan setup, konfigurasi, dan pengelolaan kebutuhan server SA:MP.</p></article>
+        <article class="card"><div class="icon">⌖</div><h3>Mapping</h3><p>Pembuatan serta pengembangan map untuk kebutuhan server roleplay.</p></article>
+        <article class="card"><div class="icon">♫</div><h3>Song Writer</h3><p>Penulisan lirik dan konsep lagu sesuai tema atau karakter yang kamu inginkan.</p></article>
+        <article class="card"><div class="icon">▤</div><h3>TextDraw</h3><p>Desain TextDraw untuk tampilan server SA:MP yang lebih rapi dan berkarakter.</p></article>
+        <article class="card"><div class="icon">◎</div><h3>Build Discord</h3><p>Pembuatan dan penataan server Discord untuk komunitas maupun roleplay.</p></article>
+      </div>
+    </div>
+  </section>
 
-<section class="pricing" id="paket">
- <div class="wrap">
-  <div class="section-head"><div class="kicker">Pilihan VPS</div><h2>Temukan paket yang sesuai</h2><p>Contoh tampilan katalog paket. Spesifikasi dan harga final akan diisi setelah skema kerja sama provider ditetapkan.</p></div>
-  <div class="price-grid">
-   <article class="price"><h3>VPS Basic</h3><div class="desc">Untuk proyek ringan dan belajar</div><div class="amount">Hubungi kami <small>/ harga</small></div><div class="spec"><span>Spesifikasi dapat disesuaikan</span><span>Pilihan sistem operasi</span><span>Dukungan pemesanan</span></div><a class="btn" href="https://discord.gg/t9X7Uh5Cq" target="_blank" rel="noopener">Tanya Paket</a></article>
-   <article class="price featured"><span class="badge">Pilihan populer</span><h3>VPS Standard</h3><div class="desc">Untuk website dan aplikasi</div><div class="amount">Hubungi kami <small>/ harga</small></div><div class="spec"><span>Spesifikasi dapat disesuaikan</span><span>Pilihan sistem operasi</span><span>Dukungan pemesanan</span></div><a class="btn" href="https://discord.gg/t9X7Uh5Cq" target="_blank" rel="noopener">Tanya Paket</a></article>
-   <article class="price"><h3>VPS Pro</h3><div class="desc">Untuk kebutuhan lebih intensif</div><div class="amount">Hubungi kami <small>/ harga</small></div><div class="spec"><span>Spesifikasi dapat disesuaikan</span><span>Pilihan sistem operasi</span><span>Dukungan pemesanan</span></div><a class="btn" href="https://discord.gg/t9X7Uh5Cq" target="_blank" rel="noopener">Tanya Paket</a></article>
-  </div>
-  <p class="notice">Catatan: HR STORE sedang menyiapkan layanan VPS. Ketersediaan paket, harga, dan spesifikasi akan diumumkan setelah dikonfirmasi.</p>
- </div>
-</section>
+  <section class="hosting" id="hosting">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">Hosting</div><h2>Solusi server dalam satu tempat</h2><p>Kami sedang menyiapkan pilihan layanan hosting. Hubungi admin untuk informasi paket yang tersedia.</p></div>
+      <div class="plans">
+        <article class="plan"><small>GAME SERVER</small><h3>SA:MP Hosting</h3><p>Hosting untuk menjalankan server SA:MP dan komunitas roleplay.</p><a class="btn secondary" href="https://wa.me/6282241521585?text=Halo%20HR%20STORE%2C%20saya%20ingin%20bertanya%20tentang%20SA%3AMP%20Hosting." target="_blank" rel="noopener">Tanya Paket</a></article>
+        <article class="plan"><small>VIRTUAL SERVER</small><h3>VPS Hosting</h3><p>Solusi server virtual untuk bot, aplikasi, website, dan kebutuhan lainnya.</p><a class="btn secondary" href="https://wa.me/6282241521585?text=Halo%20HR%20STORE%2C%20saya%20ingin%20bertanya%20tentang%20VPS." target="_blank" rel="noopener">Tanya Paket</a></article>
+        <article class="plan"><small>DIGITAL PROJECT</small><h3>Custom Setup</h3><p>Konsultasikan kebutuhan server atau proyek digital yang ingin kamu jalankan.</p><a class="btn secondary" href="https://wa.me/6282241521585?text=Halo%20HR%20STORE%2C%20saya%20ingin%20konsultasi%20layanan." target="_blank" rel="noopener">Konsultasi</a></article>
+      </div>
+    </div>
+  </section>
 
-<section id="tentang">
- <div class="wrap why-grid">
-  <div><div class="kicker">Tentang HR STORE</div><h2>Mitra digital untuk membantu proyekmu berkembang.</h2><p style="color:var(--muted);line-height:1.8">HR STORE berfokus pada penyediaan layanan digital, hosting, serta kebutuhan teknis komunitas dan pengembang. Kami ingin menghadirkan proses pemesanan yang jelas, komunikasi yang mudah, dan layanan yang terus ditingkatkan.</p><a class="btn" href="https://discord.gg/t9X7Uh5Cq" target="_blank" rel="noopener">Kenali Kami</a></div>
-  <div class="why-panel"><h3>Mengapa memilih HR STORE?</h3><p>Kami mengutamakan komunikasi yang jelas dan solusi yang sesuai kebutuhan pelanggan.</p><div class="why-list">
-   <div class="why-item"><div class="check">✓</div><b>Komunikatif</b><p>Mudah menghubungi tim untuk bertanya.</p></div>
-   <div class="why-item"><div class="check">✓</div><b>Fleksibel</b><p>Layanan menyesuaikan kebutuhan proyek.</p></div>
-   <div class="why-item"><div class="check">✓</div><b>Terarah</b><p>Informasi produk disampaikan dengan jelas.</p></div>
-   <div class="why-item"><div class="check">✓</div><b>Berkembang</b><p>Terus memperluas layanan digital.</p></div>
-  </div></div>
- </div>
-</section>
-<div class="cta" id="kontak"><div class="wrap"><div class="cta-box"><div><h2>Ada proyek yang ingin kamu jalankan?</h2><p>Diskusikan kebutuhan hosting atau layanan digitalmu bersama HR STORE.</p></div><a class="btn" href="https://discord.gg/t9X7Uh5Cq" target="_blank" rel="noopener">Hubungi HR STORE →</a></div></div></div>
+  <section id="tentang">
+    <div class="wrap about">
+      <div><div class="eyebrow">Tentang HR STORE</div><h2>Mendukung ide dan kebutuhan digital kamu.</h2><p>HR STORE merupakan penyedia layanan digital yang berfokus membantu kebutuhan server, komunitas, dan kreator. Kami ingin menghadirkan layanan yang mudah dipahami, komunikatif, dan dapat dikembangkan seiring kebutuhan pelanggan.</p></div>
+      <div class="about-box"><h3>Butuh bantuan menentukan layanan?</h3><p>Ceritakan kebutuhan atau proyek yang sedang kamu siapkan. Admin HR STORE akan membantu memberikan informasi layanan yang sesuai.</p><a class="btn primary" href="https://wa.me/6282241521585" target="_blank" rel="noopener">Chat Admin</a></div>
+    </div>
+  </section>
+
+  <section id="kontak">
+    <div class="wrap contact"><div><h2>Ada yang ingin ditanyakan?</h2><p>Hubungi HR STORE melalui WhatsApp atau Discord.</p></div><div class="actions"><a class="btn primary" href="https://wa.me/6282241521585" target="_blank" rel="noopener">WhatsApp</a><a class="btn secondary" href="https://discord.gg/t9X7Uh5Cq" target="_blank" rel="noopener">Discord</a></div></div>
+  </section>
 </main>
-<footer><div class="wrap"><div class="footer-grid">
- <div class="footer-brand"><a class="brand" href="#"><div class="logo">H<span>R</span></div> HR STORE</a><p>Digital Services & Hosting Provider. Mendukung kebutuhan hosting, server game, dan pengembangan komunitas digital.</p></div>
- <div class="footer-col"><b>Navigasi</b><a href="#layanan">Layanan</a><a href="#paket">Paket VPS</a><a href="#tentang">Tentang Kami</a></div>
- <div class="footer-col"><b>Hubungi Kami</b><a href="mailto:hrstoreori@gmail.com">hrstoreori@gmail.com</a><a href="https://wa.me/6282241521585" target="_blank" rel="noopener">WhatsApp: 082241521585</a><a href="https://discord.gg/t9X7Uh5Cq" target="_blank" rel="noopener">Discord HR STORE</a></div>
- </div><div class="copyright">© 2026 HR STORE. Semua hak dilindungi.</div></div></footer>
+<footer><div class="wrap foot"><span>© <span id="year"></span> HR STORE. All rights reserved.</span><span>Digital Services • Hosting • SA:MP</span><span>hrstoreori@gmail.com</span></div></footer>
+<script>document.getElementById("year").textContent=new Date().getFullYear();</script>
 </body>
 </html>
